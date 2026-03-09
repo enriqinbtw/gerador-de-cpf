@@ -1,0 +1,99 @@
+/* Importando uma fonte mais moderna */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap');
+
+:root {
+    --neon-green: #2ecc71;
+    --dark-green: #0a2e1a;
+    --euphoria-purple: #6c5ce7;
+    --bg-gradient: radial-gradient(circle at top right, #0a2e1a, #000000);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Efeito de luz de fundo */
+body::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--neon-green);
+    filter: blur(150px);
+    opacity: 0.2;
+    z-index: -1;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    padding: 50px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), 
+                inset 0 0 20px rgba(46, 204, 113, 0.1);
+    width: 400px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-green);
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.8);
+}
+
+#cpf-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transition: all 0.5s ease;
+}
+
+/* Animação simples quando o CPF muda */
+.update-anim {
+    animation: glow-pulse 0.5s ease;
+}
+
+@keyframes glow-pulse {
+    0% { text-shadow: 0 0 5px #fff; transform: scale(1); }
+    50% { text-shadow: 0 0 30px var(--neon-green); transform: scale(1.05); }
+    100% { text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); transform: scale(1); }
+}
+
+button {
+    background: transparent;
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+}
+
+button:hover {
+    background: var(--neon-green);
+    color: var(--dark-green);
+    box-shadow: 0 0 30px rgba(46, 204, 113, 0.6);
+    transform: translateY(-3px);
+}
